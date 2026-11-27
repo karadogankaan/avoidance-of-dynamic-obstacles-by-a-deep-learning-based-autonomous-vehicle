@@ -1,0 +1,13 @@
+<launch>
+  <!-- Motor sürücü node -->
+  <node name="motor_driver" pkg="robot_car_project" type="motor_driver.py" output="screen" />
+  
+  <!-- Navigasyon kontrol node -->
+  <node name="navigation_control" pkg="robot_car_project" type="navigation_control.py" output="screen" launch-prefix="gnome-terminal --" />
+  
+  <!-- LDRobot D100 Lidar sürücüsü -->
+  <include file="$(find robot_car_project)/launch/lidar.launch" />
+  
+  <!-- Rviz -->
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find robot_car_project)/rviz/robot_view.rviz" />
+</launch>

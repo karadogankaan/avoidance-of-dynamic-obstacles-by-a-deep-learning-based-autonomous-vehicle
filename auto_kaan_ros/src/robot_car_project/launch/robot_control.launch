@@ -1,0 +1,13 @@
+<launch>
+  <!-- Motor sürücü node'unu başlat -->
+  <node name="motor_driver" pkg="robot_car_project" type="motor_driver.py" output="screen" />
+  
+  <!-- Otonom kontrol node'unu başlat -->
+  <node name="autonomous_control" pkg="robot_car_project" type="autonomous_control.py" output="screen" />
+  
+  <!-- LDRobot D100 Lidar sürücüsünü başlat -->
+  <include file="$(find robot_car_project)/launch/lidar.launch" />
+  
+  <!-- Rviz'i başlat -->
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find robot_car_project)/rviz/robot_view.rviz" />
+</launch>
